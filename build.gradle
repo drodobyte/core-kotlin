@@ -1,14 +1,16 @@
 plugins {
     id 'java'
-    id 'org.jetbrains.kotlin.jvm' version '2.0.0'
-    id 'org.jetbrains.kotlin.plugin.serialization' version '2.0.0'
+    id 'org.jetbrains.kotlin.jvm' version '2.5.0'
+    id 'org.jetbrains.kotlin.plugin.serialization' version '2.5.0'
     id 'maven-publish'
 }
 
 group 'drodobyte'
-version '1.0'
+version '1.1'
 
-sourceCompatibility = 1.8
+kotlin {
+    jvmToolchain(8)
+}
 
 repositories {
     mavenCentral()
@@ -20,7 +22,7 @@ dependencies {
     implementation 'org.jetbrains.kotlin:kotlin-stdlib-jdk8'
     implementation 'io.reactivex.rxjava2:rxkotlin:2.4.0'
     implementation 'io.reactivex.rxjava2:rxjava:2.2.15'
-    testImplementation group: 'junit', name: 'junit', version: '4.13.1'
+    testImplementation "junit:junit:4.13.1"
 }
 
 compileKotlin {
@@ -30,9 +32,10 @@ compileTestKotlin {
     kotlinOptions.jvmTarget = "1.8"
 }
 
-task packageSources(type: Jar, dependsOn: 'classes') {
+tasks.register('packageSources', Jar) {
+    dependsOn 'classes'
     from sourceSets.main.allSource
-    classifier = 'sources'
+//    classifier = 'sources'
 }
 
 publishing {
