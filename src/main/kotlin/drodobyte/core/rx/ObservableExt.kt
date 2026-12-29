@@ -167,7 +167,10 @@ fun <T> In<T>.act(out: Out<T>): In_ =
 /**
  * Runs [action] on error. It terminates the source
  */
-@Deprecated(message = "Deprecated in favor of a recoverable one", replaceWith = ReplaceWith("catch"))
+@Deprecated(
+    message = "Deprecated in favor of a recoverable one",
+    replaceWith = ReplaceWith("catch")
+)
 fun <T> In<T>.onError(action: (Throwable) -> Unit): In_ =
     map { }.onErrorResumeNext { e: Throwable -> just(e).act { action(it) } }
 
@@ -182,4 +185,15 @@ fun <T> In<T>.catch(action: (Throwable) -> Unit): In<T> =
  */
 val <T> In<T>.onIo: In<T> get() = subscribeOn(Schedulers.io())
 
-private fun <T> _io(cache: Boolean) = if (cache) BehaviorSubject.create<T>() else PublishSubject.create<T>()
+/**
+ * Observes on [Schedulers.io]
+ */
+val <T> In<T>.fromIo: In<T> get() = observeOn(Schedulers.io())
+
+/**
+ * Observes on [Schedulers.computation] background
+ */
+val <T> In<T>.fromBg: In<T> get() = observeOn(Schedulers.computation())
+
+private fun <T> _io(cache: Boolean) =
+    if (cache) BehaviorSubject.create<T>() else PublishSubject.create<T>()
