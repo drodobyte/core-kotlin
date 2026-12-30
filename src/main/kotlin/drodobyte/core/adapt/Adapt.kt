@@ -1,10 +1,9 @@
 package drodobyte.core.adapt
 
 import drodobyte.core.case.Case
+import drodobyte.core.util.Log
 import io.reactivex.Observer
 import io.reactivex.disposables.Disposable
-import java.util.logging.Level.SEVERE
-import java.util.logging.Logger.getGlobal as logger
 
 /**
  * Helper Adapter for Domain ([drodobyte.core.case.Case]) <-> Details layers
@@ -20,13 +19,19 @@ abstract class Adapt {
                 disposable = d
             }
 
-            override fun onError(e: Throwable) =
-                logger().log(SEVERE, "Subscription error: ${this@Adapt.javaClass.simpleName}", e)
+            override fun onError(e: Throwable) = log.s("[$clazz]", e)
 
-            override fun onComplete() = Unit
-            override fun onNext(t: Any) = Unit
+            override fun onComplete() = log.f("complete: [$clazz]")
+
+            override fun onNext(t: Any) = log.f("next=$t: [$clazz]")
         })
     }
 
     open fun dispose() = disposable.dispose()
+
+    private val clazz = runCatching { case.javaClass.simpleName }.getOrDefault(javaClass.simpleName)
+
+    private companion object {
+        val log = Log("drodobyte.core.adapt", "Adapt")
+    }
 }

@@ -11,10 +11,10 @@ abstract class Adapts : Adapt() {
     override lateinit var case: Case // Not used
 
     override fun start() {
-        all.onEach { it.start() }
+        all.forEach { it.start() }
     }
 
     override fun dispose() {
-        all.onEach { it.dispose() }
+        all.forEach { it.dispose() }
     }
 }
