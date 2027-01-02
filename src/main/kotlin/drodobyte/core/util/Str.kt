@@ -1,5 +1,7 @@
 package drodobyte.core.util
 
+import java.io.InputStream
+
 val Any.objStr
     get() = let { obj ->
         obj.javaClass.let { clazz ->
@@ -13,3 +15,5 @@ val Any.objStr
 val Collection<Pair<Any, Any?>>.objStr
     get() = filter { it.second != null }
         .joinToString(", ") { "${it.first}=${it.second}" }
+
+val InputStream.str get() = bufferedReader().use { it.readText() }
